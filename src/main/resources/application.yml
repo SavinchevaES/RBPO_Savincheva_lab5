@@ -12,6 +12,19 @@ spring:
       ddl-auto: update
     open-in-view: false
     show-sql: true
+
+# TLS is enabled for the lab.  The keystore is created by
+# scripts/create-tls-chain.ps1 and intentionally stays out of Git.
+server:
+  port: ${SERVER_PORT:8443}
+  ssl:
+    enabled: true
+    key-store: classpath:tls/savincheva-1bas24038-server.p12
+    key-store-type: PKCS12
+    key-store-password: ${TLS_KEYSTORE_PASSWORD}
+    key-password: ${TLS_KEYSTORE_PASSWORD}
+    key-alias: savincheva-1bas24038-server
+
 security:
   jwt:
     # Set a long random value in .env for production; the defaults are suitable only for local work.

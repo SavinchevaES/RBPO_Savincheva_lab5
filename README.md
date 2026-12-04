@@ -84,7 +84,33 @@ config/       тестовые данные
 4. Один раз выполнить `db/constraints.sql` в pgAdmin под `postgres` в базе `volunteer_db`.
 5. По желанию: выполнить `db/permissions.sql` (таблицами владеет администратор, приложению остаётся только работа с данными) и в `application.yml` поменять `ddl-auto: update` на `ddl-auto: validate`.
 
-Работает на `http://localhost:8080`.
+Работает по HTTPS на `https://localhost:8443`.
+
+## HTTPS (задание 6)
+
+Полный номер студенческого билета в проекте — `1БАС24038`; в технических
+именах сертификатов он записывается как `1BAS24038`. Скрипт
+`scripts/create-tls-chain.ps1` выпускает цепочку с уникальными именами:
+
+```text
+RBPO Root CA → courseca → Savincheva 1BAS24038 Intermediate CA → localhost
+```
+
+Поместите выданные курсом файлы в `certificates/input/` под именами
+`rbpo-root-ca.cer` и `course-issuing-ca.p12`, затем выполните:
+
+```powershell
+.\scripts\create-tls-chain.ps1 -ServerKeystorePassword '<your-password>' -InstallRootInCurrentUserStore
+```
+
+Пароль из команды внесите в локальный `.env` как
+`TLS_KEYSTORE_PASSWORD=<your-password>`. Скрипт использует ключ `courseca` и
+пароль `courseCAPass`, формирует серверное хранилище PKCS12 и помещает его в
+`src/main/resources/tls/`. Ветка сертификатов добавляется к серверному
+сертификату в порядке от конечного к корневому. Параметр
+`-InstallRootInCurrentUserStore` добавляет только учебный корневой сертификат в
+доверенные сертификаты текущего пользователя Windows; без него установка не
+выполняется.
 
 ## Проверка
 

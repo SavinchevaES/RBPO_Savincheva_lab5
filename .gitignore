@@ -34,3 +34,7 @@ build/
 
 ### Secrets ###
 .env
+
+### TLS lab material (contains private keys) ###
+certificates/
+src/main/resources/tls/*.p12
